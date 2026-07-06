@@ -1,12 +1,13 @@
 "use client";
 
-import OverLoad from "@/components/OverLoad";
+import Loading from "@/components/Loading";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Modal from "@/components/Modals";
 import { RiDeleteBin6Line, RiZoomInLine } from "react-icons/ri";
 import Link from "next/link";
 import { Box, ButtonCustom } from "@/app/components/Form";
+import Folders, { Folder } from "@/app/components/images/Folders";
 
 const PAGE_SIZE = 8;
 
@@ -15,21 +16,65 @@ interface PhotoInterface {
     secure_url: string;
     asset_folder: string;
     public_id: string;
+    display_name: string;
+    format: string;
 }
+
 export default function Child() {
     const [photos, setPhotos] = useState<PhotoInterface[]>([]);
     const [urlDetail, setUrlDetail] = useState<string>("");
     const [allImages, setAllImages] = useState<string[]>([]);
     const [visibleImages, setVisibleImages] = useState<string[]>([]);
-    const [loading, setLoading] = useState<boolean>(false);
+    const [loading, setLoading] = useState<boolean>(true);
     const [isShowCentryDetail, setIsShowCentryDetail] = useState(false);
     const [isShowDeleteModal, setIsShowDeleteModal] = useState(false);
     const [photoToDelete, setPhotoToDelete] = useState<PhotoInterface | null>(null);
     const [isDeleting, setIsDeleting] = useState(false);
     const loadMoreRef = useRef<HTMLDivElement | null>(null);
+    const [folders, setFolders] = useState<Folder[]>([]);
+    const [selectedFolder, setSelectedFolder] = useState<Folder | null>(null);
+    const [selectedSubFolder, setSelectedSubFolder] = useState<Folder | null>(null);
+    const [subFolders, setSubFolders] = useState<Folder[]>([]);
+
+    const handleSelectFolder = (folder: Folder) => {
+        setSelectedFolder(folder);
+        setSelectedSubFolder(null);
+    };
+
+    const fetchFolders = useCallback(() => {
+        fetch("/api/cloudinary/control-folder")
+            .then(async (res) => {
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                return res.json();
+            })
+            .then((data: Folder[]) => setFolders(data))
+            .catch((err) => console.error("Fetch folders failed:", err));
+    }, []);
 
     useEffect(() => {
-        fetch("/api/miu-cute")
+        fetchFolders();
+    }, [fetchFolders]);
+    const fetchSubFolders = useCallback(() => {
+        if (!selectedFolder?.name) {
+            setSubFolders([]);
+            return;
+        }
+
+        fetch(`/api/cloudinary/control-folder/sub-folders/${encodeURIComponent(selectedFolder.name)}`)
+            .then(async (res) => {
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                return res.json();
+            })
+            .then((data: Folder[]) => setSubFolders(data))
+            .catch((err) => console.error("Fetch sub folders failed:", err));
+    }, [selectedFolder]);
+
+    useEffect(() => {
+        fetchSubFolders();
+    }, [fetchSubFolders]);
+
+    useEffect(() => {
+        fetch("/api/cloudinary/control-image")
             .then(async (res) => {
                 if (!res.ok) {
                     throw new Error(`HTTP ${res.status}`);
@@ -40,7 +85,8 @@ export default function Child() {
             .then(setPhotos)
             .catch((err) => {
                 console.error("Fetch photos failed:", err);
-            });
+            })
+            .finally(() => setLoading(false));
     }, []);
 
     const handleOpenDeleteModal = useCallback((photo: PhotoInterface) => {
@@ -62,7 +108,7 @@ export default function Child() {
         setIsDeleting(true);
 
         try {
-            const response = await fetch("/api/miu-cute", {
+            const response = await fetch("/api/cloudinary/control-image", {
                 method: "DELETE",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ publicId: deletedPublicId }),
@@ -111,8 +157,6 @@ export default function Child() {
         shuffled.sort(() => Math.random() - 0.5);
 
         setAllImages(shuffled);
-
-        // first load
         setVisibleImages(shuffled.slice(0, PAGE_SIZE));
     }, []);
 
@@ -155,7 +199,38 @@ export default function Child() {
 
     return (
         <>
-            <OverLoad isActive={loading} />
+            <Loading isOpen={loading || isDeleting} />
+            <div className="px-4">
+                <Box className="p-4 mb-8 shadow-lg max-w-4xl">
+                    <p className="font-bold mb-2">Filter</p>
+                    <Folders
+                        folders={folders}
+                        subFolders={subFolders}
+                        selectedFolder={selectedFolder}
+                        selectedSubFolder={selectedSubFolder}
+                        onSelectFolder={handleSelectFolder}
+                        onSelectSubFolder={setSelectedSubFolder}
+                    />
+                    <div className="mt-4 flex justify-end gap-4">
+                        <ButtonCustom
+                            text="Clear Filter"
+                            primary="secondary"
+                            handleClick={() => {
+                                setSelectedFolder(null);
+                                setSelectedSubFolder(null);
+                            }}
+                        />
+                        <ButtonCustom
+                            text="Apply Filter"
+                            primary="primary"
+                            handleClick={() => {
+                                setSelectedFolder(null);
+                                setSelectedSubFolder(null);
+                            }}
+                        />
+                    </div>
+                </Box>
+            </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 px-4 pb-8">
                 {photos.map((photo: PhotoInterface) => (
                     <Box key={photo.asset_id} className="p-2">
@@ -175,6 +250,7 @@ export default function Child() {
                                 src={photo.secure_url}
                                 alt={photo.asset_id}
                                 fill
+                                objectFit="contain"
                                 sizes="
                                 (max-width: 768px) 100vw,
                                 (max-width: 1200px) 50vw,
@@ -182,15 +258,19 @@ export default function Child() {
                             "
                                 loading="eager"
                                 priority={Number(photo.asset_id) < 30}
-                                className="object-cover group-hover:scale-100 transition-transform duration-500"
+                                className="object-cover group-hover:scale-110 transition-transform duration-500"
                                 onLoad={() => setLoading(false)}
                             />
                         </div>
                         <div className="z-80 flex justify-between mt-2">
-                            <p className="text-[12px] font-bold self-end mb-1">Category : {photo.asset_folder}</p>
+                            <div>
+                                <p className="text-[12px] font-bold self-end">Name : {photo.display_name}.{photo.format}</p>
+                                <p className="text-[12px] font-bold self-end">Category : {photo.asset_folder}</p>
+                            </div>
                             <ButtonCustom
                                 size="small"
-                                text="Delete"
+                                text=""
+                                primary="secondary"
                                 icon={RiDeleteBin6Line}
                                 handleClick={() => handleOpenDeleteModal(photo)}
                             />
@@ -223,7 +303,7 @@ export default function Child() {
                 title=""
                 size="large"
             >
-                <div className="p-1.5">
+                <div className="p-2">
                     <div className="relative w-full aspect-square">
                         <Image
                             src={urlDetail}
@@ -239,7 +319,7 @@ export default function Child() {
                         />
                     </div>
                 </div>
-                <div className="mt-2">
+                <div className="mt-2 px-2">
                     <Link target="_blank" rel="noopener noreferrer"
                         href="https://www.facebook.com/vy.truong.101653/"
                         className="text-white"
@@ -254,7 +334,7 @@ export default function Child() {
                 title=""
                 size="medium"
             >
-                <div>
+                <div className="mt-2">
                     <p className="text-white">Are you sure you want to delete this image?</p>
                     {photoToDelete && (
                         <p className="mt-2 text-white break-all">
@@ -265,13 +345,14 @@ export default function Child() {
                         <ButtonCustom
                             size="small"
                             text="Cancel"
+                            primary="secondary"
                             handleClick={handleCloseDeleteModal}
                         />
                         <ButtonCustom
+                            primary="danger"
                             size="small"
                             text={isDeleting ? "Deleting..." : "Delete"}
                             handleClick={handleDelete}
-                            primary="darkyellow"
                         />
                     </div>
                 </div>

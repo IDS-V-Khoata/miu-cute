@@ -1,0 +1,315 @@
+Trinh Huu Nghia
+CreatedDec. 22, 2025 10:29:29
+
+Quote
+Nội dung gợi ý cần Research:
+
+1. Server-Side Rendering (SSR) & Static Site Generation (SSG) - Quan trọng nhất
+Lý do: SEO tốt cho các trang bài viết, taxonomy, search results
+
+Cần Research:
+
+SSR động cho bài viết, search
+SSG cho trang tĩnh (homepage, categories)
+Pre-render dynamic routes (bài viết theo slug)
+App Router (Next.js 16 với React 19)
+revalidate - ISR (Incremental Static Regeneration) để cập nhật nội dung mới
+Cache Components với use cache directive (Next.js 16 beta) - Partial Pre-Rendering
+PPR (Partial Pre-Rendering) - Kết hợp SSG và SSR cho navigation tức thì
+Use cases:
+
+Trang bài viết: SSR với metadata động, hoặc Cache Components với PPR
+Trang category/taxonomy: SSG với revalidate
+Search results: SSR với query params
+Navigation: Sử dụng Cache Components để đạt navigation tức thì
+2. App Router vs Pages Router - Kiến trúc
+Lý do: Quyết định cấu trúc dự án
+
+Cần Research:
+
+App Router (Next.js 16) - Router mới với React 19 built-in
+Pages Router: pages/ directory (vẫn được hỗ trợ)
+Route Groups, Dynamic Routes, Parallel Routes
+Layouts và Template Components
+Loading UI và Error Boundaries
+Cache Components với use cache directive (Next.js 16 beta)
+Partial Pre-Rendering (PPR) - Navigation tức thì
+Khuyến nghị: App Router cho dự án mới (SEO tốt hơn, dễ maintain, React 19 features)
+Use cases:
+
+Sử dụng App Router cho toàn bộ dự án mới
+Tận dụng React 19 features với App Router
+Cache Components cho navigation tức thì
+3. API Routes & Client-Side Data Fetching
+Lý do: Kết nối với Laravel API backend
+
+Cần Research:
+
+fetch() với caching strategies (Next.js 16 Data Cache)
+useSWR hoặc React Query cho client-side data fetching
+API Routes (/api/*) nếu cần proxy/transform data
+use() hook (React 19 - built-in với App Router) cho async data
+Server Actions (App Router) cho mutations
+use cache directive (Next.js 16) cho Cache Components
+Use cases:
+
+Gọi Laravel API: /api/posts, /api/ai/chat
+Chatbot: Real-time streaming từ Laravel
+Authentication: Login/logout API calls
+4. Authentication & Authorization
+Lý do: Membership system, article access control
+
+Cần Research:
+
+NextAuth.js / Auth.js (Next.js 16) - Session management
+JWT tokens với Laravel Sanctum
+Proxy.ts (Next.js 16) - Thay thế middleware.ts cho network boundaries
+Middleware cho protected routes (vẫn hỗ trợ middleware.ts)
+Server-side session checks
+Client-side auth state management
+Use cases:
+
+Check membership level trước khi hiển thị content
+Protect routes: /dashboard, /my-page
+Token quota check cho AI features
+5. Real-time Features - AI Chatbot
+Lý do: Chatbot ở góc trái dưới, streaming responses
+
+Cần Research:
+
+Server-Sent Events (SSE) - Laravel streaming responses
+WebSockets (Socket.io hoặc native WebSocket)
+useEffect + fetch với streaming
+React hooks cho real-time updates
+Optimistic UI updates
+Use cases:
+
+AI Chatbot: Stream responses từ Laravel Bedrock API
+Real-time notifications (nếu có)
+6. SEO Optimization
+Lý do: Yêu cầu SEO tốt
+
+Cần Research:
+
+Metadata API (App Router) - Dynamic metadata
+generateMetadata() function
+Structured Data (JSON-LD) - Schema.org
+Open Graph tags, Twitter Cards
+Sitemap generation (sitemap.ts)
+Robots.txt (robots.ts)
+Canonical URLs
+Use cases:
+
+Article pages: Dynamic meta tags từ Laravel API
+Structured data: Article, Organization, BreadcrumbList
+SEO title & description từ CMS
+7. Internationalization (i18n)
+Lý do: Multi-language (JP/EN, có thể thêm VN)
+
+Cần Research:
+
+next-intl hoặc next-i18next
+App Router: [locale] dynamic segment
+Language switcher component
+Server-side locale detection
+Translation files management
+RTL support (nếu cần)
+Use cases:
+
+/jp/articles/..., /en/articles/...
+Language switcher ở header
+Content không nhất thiết 100% giống nhau giữa các ngôn ngữ
+8. State Management
+Lý do: User state, cart/bookmarks, UI state
+
+Cần Research:
+
+React Context API - Global state
+Zustand hoặc Jotai - Lightweight state management
+Redux Toolkit (nếu cần phức tạp)
+Server state vs Client state
+Zustand với persistence (localStorage)
+Use cases:
+
+User authentication state
+Bookmarks, followed keywords
+UI state (sidebar, modals)
+Token quota state
+9. Form Handling & Validation
+Lý do: Login, registration, CMS forms
+
+Cần Research:
+
+React Hook Form - Form validation
+Zod - Schema validation (type-safe)
+Server Actions (App Router) - Form submissions
+Form state management
+Error handling và display
+Use cases:
+
+Login/Register forms
+Account settings
+Search form
+Contact forms
+10. Image Optimization & Media Handling
+Lý do: Article images, media files từ S3
+
+Cần Research:
+
+next/image component - Image optimization
+next/font - Font optimization
+External images từ S3/CDN
+Image lazy loading
+Responsive images (srcset)
+Blur placeholder
+Use cases:
+
+Article featured images
+Media gallery trong bài viết
+User avatars
+11. Caching Strategies
+Lý do: Performance, giảm load Laravel API
+
+Cần Research:
+
+Next.js 16 Data Cache (fetch cache) - Cải thiện caching
+Route Cache (full route cache)
+Request Memoization
+use cache directive (Next.js 16 beta) - Cache Components với PPR
+unstable_cache() - Manual caching
+cacheTag(), cacheLife() - Tag-based và time-based caching (Next.js 16)
+Revalidation strategies (revalidatePath, revalidateTag)
+CDN caching với CloudFront
+Use cases:
+
+Cache article content (revalidate mỗi giờ)
+Cache API responses
+Cache search results (ngắn hạn)
+12. Error Handling & Loading States
+Lý do: UX tốt, handle errors gracefully
+
+Cần Research:
+
+error.tsx - Error boundaries (App Router)
+loading.tsx - Loading UI
+not-found.tsx - 404 pages
+Global error handling
+Error logging (Sentry, etc.)
+Use cases:
+
+API errors từ Laravel
+Network errors
+404 cho bài viết không tồn tại
+13. Performance Optimization
+Lý do: Fast page loads, tốt cho SEO
+
+Cần Research:
+
+Turbopack (Next.js 16 stable) - Bundler mặc định, build nhanh hơn 2-5x
+Code splitting - Dynamic imports
+next/dynamic - Lazy load components
+Bundle analysis
+Web Vitals optimization
+Tree shaking
+Font optimization (next/font)
+Partial Pre-Rendering (PPR) - Navigation tức thì với Cache Components
+Use cases:
+
+Lazy load chatbot component
+Lazy load heavy components (charts, editors)
+Optimize bundle size
+14. TypeScript Integration
+Lý do: Type safety với Laravel API
+
+Cần Research:
+
+Type definitions cho API responses
+Type-safe API calls
+Shared types giữa Frontend/Backend
+Zod schemas cho runtime validation
+Use cases:
+
+Type-safe Laravel API calls
+Type-safe props cho components
+Type-safe form data
+15. Testing
+Lý do: Đảm bảo chất lượng code
+
+Cần Research:
+
+Jest + React Testing Library
+E2E testing với Playwright hoặc Cypress
+Testing API routes
+Testing SSR/SSG pages
+Use cases:
+
+Unit tests cho components
+Integration tests cho API routes
+E2E tests cho critical user flows
+16. Deployment & Build Optimization
+Lý do: Deploy lên EC2, optimize production
+
+Cần Research:
+
+Next.js 16 build optimization với Turbopack
+Environment variables (.env.local, .env.production)
+Standalone output mode (cho Docker)
+Build caching - Cải thiện với Turbopack
+Production debugging
+CI Build Caching strategies
+Use cases:
+
+Deploy trên EC2 với Docker
+Optimize build time với Turbopack
+CI/CD pipeline với build caching
+17. Tích hợp Tailwind CSS vào Next.js 16
+Lý do: Utility-first CSS framework giúp phát triển UI nhanh chóng và hiệu quả
+
+Cần Research:
+
+Tailwind CSS v4.1 (version mới nhất) - Tích hợp với Next.js 16
+Cài đặt và cấu hình Tailwind CSS với Next.js 16 App Router
+CSS Variables và @theme directive (Tailwind v4)
+P3 colors và wide gamut colors trong Tailwind v4
+Container queries (@container) trong Tailwind v4
+CSS Grid utilities và responsive design
+Dark mode với dark: prefix
+Transitions và animations utilities
+Cascade layers (@layer) trong Tailwind v4
+Logical properties cho RTL/LTR support
+Tối ưu hóa production build (purge unused CSS)
+Tích hợp với Turbopack trong Next.js 16
+Use cases:
+
+Xây dựng UI components nhanh chóng với utility classes
+Responsive design cho mobile/tablet/desktop
+Dark mode support cho ứng dụng
+Tạo custom theme với CSS variables
+Container queries cho component-level responsive design
+Gradient và 3D transforms cho visual effects
+Note: Ngoài danh sách suggest trên anh em có thể research thêm nếu thấy cần thiết ngoài phạm vi trên.
+
+Tài Liệu Tham Khảo Chính
+Next.js 16 Official Docs: https://nextjs.org/docs
+
+Next.js 16 Release Notes: https://nextjs.org/blog/next-16
+App Router Guide: https://nextjs.org/docs/app
+Data Fetching: https://nextjs.org/docs/app/building-your-application/data-fetching
+Cache Components & PPR: https://nextjs.org/docs/app/building-your-application/caching/cache-components
+Turbopack: https://nextjs.org/docs/app/api-reference/next-config-js/turbopack
+Proxy: https://nextjs.org/docs/app/api-reference/file-conventions/proxy
+SEO Guide: https://nextjs.org/learn/seo/introduction-to-seo
+Authentication: https://nextjs.org/docs/app/building-your-application/authentication
+Tailwind CSS Official Docs: https://tailwindcss.com/
+Tailwind CSS v4 Guide: https://tailwindcss.com/docs
+Lưu Ý Đặc Biệt Cho Dự Án Này
+
+Next.js Version: Sử dụng Next.js 16 (Active LTS) với App Router
+React Version: App Router tự động sử dụng React 19 canary (built-in)
+Laravel Integration: Next.js chỉ làm Frontend, tất cả business logic ở Laravel API
+SEO: Ưu tiên SSR cho dynamic content (articles, search), có thể dùng Cache Components với PPR
+Chatbot: Cần streaming từ Laravel → Next.js → UI
+Membership: Check membership level ở server-side (SSR) để SEO tốt
+Multi-language: Content có thể khác nhau giữa các ngôn ngữ → cần strategy rõ ràng
+Build Tool: Turbopack là bundler mặc định trong Next.js 16
+Network Boundaries: Sử dụng proxy.ts (Next.js 16) thay vì middleware.ts khi cần

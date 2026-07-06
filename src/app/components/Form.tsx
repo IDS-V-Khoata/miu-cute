@@ -9,32 +9,87 @@ import { IconType } from "react-icons";
 
 interface ButtonCustomProps {
     text: string;
-    primary?: "primary" | "secondary" | "darkyellow";
+    primary?: "primary" | "secondary" | "danger" | "warning";
     size?: 'small' | 'medium' | 'large';
     block?: boolean;
     handleClick: () => void;
     icon?: IconProp | IconType;
 }
 
-export const ButtonCustom = React.memo(({ text, primary, size, block, icon, handleClick }: ButtonCustomProps) => {
-    const bgColor = primary === "primary" ? 'bg-darkcharcoal hover:bg-black/70 text-lightyellow' : primary === "secondary" ? 'bg-[#e0e5ec] hover:shadow-[inset_4px_4px_10px_#bec3cf,inset_-4px_-4px_10px_#ffffff] text-[#3d4468] shadow-[4px_4px_20px_#bec3cf,-8px_-8px_20px_#ffffff]' : primary === "darkyellow" ? "bg-darkcharcoal text-lightyellow shadow-[0_2px_8px_0_rgba(99,99,99,0.2)] border-lightyellow hover:bg-darkcharcoal/80" : 'bg-gray-500 hover:bg-gray-600 text-white';
-    const hButton = size === 'small' ? 'h-8 text-sm' : size === 'large' ? 'h-10 text-xl' : 'h-9 text-xl';
-    const wButton = block ? 'w-full' : 'w-auto';
+const colorVariants = {
+    primary:
+        "bg-indigo-600 hover:bg-indigo-700 text-white border-indigo-600 shadow-sm",
 
-    return (
-        <button
-            onClick={handleClick}
-            className={`${bgColor} ${hButton} ${wButton} rounded border border-solid transition-colors flex items-center justify-center gap-1 cursor-pointer px-3 ${icon ? "font-light" : "font-bold"}`}
-        >
-            {icon && (
-                typeof icon === "function"
-                    ? React.createElement(icon, { className: "w-[16px]" })
-                    : <FontAwesomeIcon icon={icon} className="w-[16px]" />
-            )}
-            {text}
-        </button>
-    )
-});
+    secondary:
+        "bg-white hover:bg-slate-50 text-slate-700 border-slate-300 shadow-sm",
+
+    danger:
+        "bg-red-600 hover:bg-red-700 text-white border-red-600 shadow-sm",
+
+    warning:
+        "bg-amber-500 hover:bg-amber-600 text-white border-amber-500 shadow-sm",
+};
+
+export const ButtonCustom = React.memo(
+    ({
+        text,
+        primary = "primary",
+        size = "medium",
+        block,
+        icon,
+        handleClick,
+    }: ButtonCustomProps) => {
+        const bgColor = colorVariants[primary];
+
+        const hButton =
+            size === "small"
+                ? "h-8 text-sm"
+                : size === "large"
+                    ? "h-11 text-base"
+                    : "h-9 text-sm";
+
+        const wButton = block ? "w-full" : "w-auto";
+
+        return (
+            <button
+                onClick={handleClick}
+                className={`
+                    ${bgColor}
+                    ${hButton}
+                    ${wButton}
+                    ${text === "" ? "gap-0 px-2" : "gap-2 px-4"}
+                    rounded
+                    border
+                    font-medium
+                    flex
+                    items-center
+                    justify-center
+                    cursor-pointer
+                    transition-all
+                    duration-200
+                    hover:-translate-y-0.5
+                    active:translate-y-0
+                    disabled:opacity-50
+                    disabled:cursor-not-allowed
+                `}
+            >
+                {icon &&
+                    (typeof icon === "function" ? (
+                        React.createElement(icon, {
+                            className: "w-4 h-4",
+                        })
+                    ) : (
+                        <FontAwesomeIcon
+                            icon={icon}
+                            className="w-4 h-4"
+                        />
+                    ))}
+
+                <span>{text}</span>
+            </button>
+        );
+    }
+);
 
 ButtonCustom.displayName = 'ButtonCustom';
 
