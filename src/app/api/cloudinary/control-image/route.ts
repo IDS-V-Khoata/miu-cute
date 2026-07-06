@@ -7,14 +7,33 @@ cloudinary.config({
     api_secret: process.env.CLOUDINARY_API_SECRET,
 });
 
-export async function GET() {
-    const result = await cloudinary.search
-        .expression("folder:family/miu_cute")
-        .sort_by("created_at", "desc")
-        .max_results(100)
-        .execute();
+export async function GET(request: NextRequest) {
+    try {
+        const { searchParams } = request.nextUrl;
+        const folderParam = searchParams.get("folder");
+        const subfolderParam = searchParams.get("subfolder");
 
-    return NextResponse.json(result.resources);
+        const folderPath =
+            folderParam === null && subfolderParam === null
+                ? "family/miu_cute"
+                : subfolderParam
+                  ? `${folderParam ?? "family"}/${subfolderParam}`
+                  : (folderParam ?? "family");
+
+        const result = await cloudinary.search
+            .expression(`folder:${folderPath}`)
+            .sort_by("created_at", "desc")
+            .max_results(100)
+            .execute();
+
+        return NextResponse.json(result.resources);
+    } catch (error: unknown) {
+        console.error("Fetch Cloudinary images failed:", error);
+        return NextResponse.json(
+            { error: error instanceof Error ? error.message : "Failed to fetch images" },
+            { status: 500 }
+        );
+    }
 }
 
 export async function DELETE(request: NextRequest) {
