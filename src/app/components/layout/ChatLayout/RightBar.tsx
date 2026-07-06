@@ -125,7 +125,7 @@ export default function RightBar({ isShowRightBar }: RightBarProps) {
                                 <span>Images</span>
                             </li>
                         </ul>
-                        <ButtonCustom size="small" primary="darkyellow" block text="Add Folder" handleClick={() => setIsShowModalAddFolder(true)} icon={faFolderPlus} />
+                        <ButtonCustom size="small" primary="warning" block text="Add Folder" handleClick={() => setIsShowModalAddFolder(true)} icon={faFolderPlus} />
                     </div>}
                 </div>
             </div>

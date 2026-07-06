@@ -55,7 +55,7 @@ export default function FindDog() {
         <>
             <OverLoad isActive={loading} />
             <Box className="flex flex-col gap-8 w-full items-center justify-center py-6">
-                <ButtonCustom primary="darkyellow" text="Find" handleClick={handleSearch} icon={faMagnifyingGlass} />
+                <ButtonCustom primary="warning" text="Find" handleClick={handleSearch} icon={faMagnifyingGlass} />
                 <div className="flex items-center gap-8">
                     <RadioGroup
                         name="gender"
