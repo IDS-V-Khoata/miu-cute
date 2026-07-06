@@ -74,10 +74,10 @@ export default function Sidebar({ isShowSidebar }: SidebarProps) {
 
     return (
         <div className={`${isShowSidebar ? SIDEBAR_COLLAPSED : SIDEBAR_EXPANDED} wrapp-sidebar py-3 bg-darkcharcoal text-white fixed h-screen transition-all duration-500 ease-linear z-80`}>
-            <div className={`flex gap-2 mb-4 px-3 transition-all duration-500 ease-linear`}>
-                <Image src="/assets/images/icon-logo.png" alt="File icon" width={40} height={40} className={`${isShowSidebar ? "items-start" : "items-center"} min-w-[40px] w-[40px] h-[40px]`} />
-                <h1 className={`${isShowSidebar ? "hidden opacity-0 w-0 visible" : "w-auto block opacity-100 visible"} text-nowrap self-center text-3xl font-semibold transition-all duration-500 ease-linear overflow-hidden bg-gradient-to-r
-                  from-cyan-400 via-blue-500 to-pink-500 bg-clip-text text-transparent drop-shadow-[0_0_12px_#22d3ee]'`}>Ken Studio</h1>
+            <div className={`flex gap-2 mb-4 px-3 transition-all duration-500 ease-linear items-center`}>
+                <Image src="/assets/images/icon-logo.png" alt="File icon" width={30} height={30} className={`${isShowSidebar ? "items-start" : "items-center"} min-w-[30px] w-[30px] h-[30px]`} />
+                <h1 className={`${isShowSidebar ? "hidden opacity-0 w-0 visible" : "w-auto block opacity-100 visible"} text-nowrap self-center text-2xl font-semibold transition-all duration-500 ease-linear overflow-hidden bg-gradient-to-r
+                  from-cyan-400 via-blue-500 to-pink-500 bg-clip-text text-transparent drop-shadow-[0_0_12px_#22d3ee]'`}>Studio</h1>
             </div>
             <nav>
                 <ul className='flex flex-col h-[90vh] overflow-y-auto'>

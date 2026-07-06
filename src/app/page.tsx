@@ -1,5 +1,3 @@
-"use client";
-
 import { Box } from "@/components/Form";
 import ChartComponent from "@/components/ChartComponent"
 import AppLayout from "@/components/layout/AppLayout/AppLayout";

@@ -71,7 +71,7 @@ export default function AppLayoutShell({
           toggleSidebar={handleShowSidebar}
           showNotifications={handleShowNotifications}
         />
-        <div className="pt-20 px-4 flex-1">
+        <div className="pt-22 px-4 flex-1">
           <PageTitle title={titlePage} />
           <main>{children}</main>
         </div>

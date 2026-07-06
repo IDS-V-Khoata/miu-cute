@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+"use client";
 
+import { useEffect, useState } from "react";
 interface CounterProps {
     start?: number;
     end: number;
