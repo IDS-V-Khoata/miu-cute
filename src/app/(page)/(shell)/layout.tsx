@@ -5,5 +5,5 @@ export default function ShellLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <AppLayout>{children}</AppLayout>;
+  return <AppLayout titlePage="Upload Image">{children}</AppLayout>;
 }

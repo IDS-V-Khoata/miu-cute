@@ -11,7 +11,7 @@ const Loading: React.FC<LoadingProps> = ({ isOpen }) => {
 
     return (
         <div className="fixed inset-0 flex items-center justify-center bg-[#0c0c0cb5] z-50">
-            <div className="p-6 rounded-lg shadow-lg w-96" onClick={(e) => e.stopPropagation()}>
+            <div className="p-6 flex items-center justify-center" onClick={(e) => e.stopPropagation()}>
                 {/* <h2 className="text-xl font-bold">Loading Title</h2>
                 <p className="mt-2">This is a simple Loading example.</p> */}
                 <FontAwesomeIcon icon={faSpinner} spinPulse size="3x" style={{ color: "#fff" }} />
