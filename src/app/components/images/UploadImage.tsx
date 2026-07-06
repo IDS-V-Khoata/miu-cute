@@ -77,14 +77,11 @@ export default function UploadImage() {
         fetchFolders();
     }, [fetchFolders]);
 
-    useEffect(() => {
+    const fetchSubFolders = useCallback(() => {
         if (!selectedFolder?.name) {
             setSubFolders([]);
-            setSelectedSubFolder(null);
             return;
         }
-
-        setSelectedSubFolder(null);
 
         fetch(`/api/cloudinary/control-folder/sub-folders/${encodeURIComponent(selectedFolder.name)}`)
             .then(async (res) => {
@@ -94,6 +91,17 @@ export default function UploadImage() {
             .then((data: Folder[]) => setSubFolders(data))
             .catch((err) => console.error("Fetch sub folders failed:", err));
     }, [selectedFolder?.name]);
+
+    useEffect(() => {
+        if (!selectedFolder?.name) {
+            setSubFolders([]);
+            setSelectedSubFolder(null);
+            return;
+        }
+
+        setSelectedSubFolder(null);
+        fetchSubFolders();
+    }, [selectedFolder?.name, fetchSubFolders]);
 
     const isConfigured = Boolean(CLOUD_NAME && UPLOAD_PRESET);
     const handleImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -162,26 +170,41 @@ export default function UploadImage() {
     };
 
     const handleCreateFolder = async () => {
-        console.log(JSON.stringify({ folderName }));
-        if (!folderName) return;
+        const trimmedName = folderName.trim();
+        if (!trimmedName) return;
+
+        const parentPath = selectedSubFolder?.path ?? selectedFolder?.path;
+
         setIsCreating(true);
         setError(null);
         try {
-            const response = await fetch("/api/cloudinary/control-folder", { method: "POST", body: JSON.stringify({ albumName: folderName }) });
+            const response = await fetch("/api/cloudinary/control-folder", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    folderName: trimmedName,
+                    ...(parentPath ? { rootFolder: parentPath } : {}),
+                }),
+            });
             const data = await response.json();
             if (!response.ok) {
-                throw new Error(data.error?.message || "Create folder thất bại");
+                throw new Error(
+                    typeof data.error === "string"
+                        ? data.error
+                        : data.error?.message || "Create folder thất bại"
+                );
             }
             fetchFolders();
+            if (selectedFolder?.name) {
+                fetchSubFolders();
+            }
             handleCloseCreateFolderModal();
-        }
-        catch (err) {
+        } catch (err) {
             setError(err instanceof Error ? err.message : "Create folder thất bại");
-        }
-        finally {
+        } finally {
             setIsCreating(false);
         }
-    }
+    };
 
     function handleCloseCreateFolderModal(): void {
         setIsShowCreateFolderModal(false);
@@ -303,6 +326,12 @@ export default function UploadImage() {
                 size="medium"
             >
                 <div className="mt-2">
+                    <p className="mb-3 text-sm text-gray-600">
+                        Tạo trong:{" "}
+                        <span className="font-medium">
+                            {selectedSubFolder?.path ?? selectedFolder?.path ?? "albums"}
+                        </span>
+                    </p>
                     <InputForm name="folderName" autoComplete="off" type="text" placeholder="Enter Folder Name ..." value={folderName} changeValue={setFolderName} />
                     <div className="mt-4 flex justify-end gap-2">
                         <ButtonCustom

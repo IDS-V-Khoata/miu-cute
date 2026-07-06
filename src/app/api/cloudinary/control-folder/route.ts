@@ -21,20 +21,45 @@ export async function GET() {
     }
 }
 
+function getParentFolderPath(value: unknown): string {
+    if (typeof value === "string" && value.trim()) {
+        return value.trim();
+    }
+
+    if (value && typeof value === "object") {
+        const folder = value as { path?: string; name?: string };
+        if (typeof folder.path === "string" && folder.path.trim()) {
+            return folder.path.trim();
+        }
+        if (typeof folder.name === "string" && folder.name.trim()) {
+            return folder.name.trim();
+        }
+    }
+
+    return "albums";
+}
+
 export async function POST(req: NextRequest) {
     try {
-        const { albumName } = await req.json();
+        const body = await req.json();
+        const folderName = (body.folderName ?? body.albumName)?.trim();
+        const parentPath = getParentFolderPath(body.rootFolder);
 
-        const result =
-            await cloudinary.api.create_folder(
-                `albums/${albumName}`
+        if (!folderName) {
+            return NextResponse.json(
+                { error: "folderName is required" },
+                { status: 400 }
             );
+        }
+
+        const folderPath = `${parentPath}/${folderName}`;
+        const result = await cloudinary.api.create_folder(folderPath);
 
         return NextResponse.json(result);
     } catch (error: unknown) {
         console.error("Create Cloudinary folder failed:", error);
         return NextResponse.json(
-            { error },
+            { error: error instanceof Error ? error.message : "Failed to create folder" },
             { status: 500 }
         );
     }

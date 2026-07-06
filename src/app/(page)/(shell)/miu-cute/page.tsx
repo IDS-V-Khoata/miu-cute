@@ -8,6 +8,8 @@ import { RiDeleteBin6Line, RiZoomInLine } from "react-icons/ri";
 import Link from "next/link";
 import { Box, ButtonCustom } from "@/app/components/Form";
 import Folders, { Folder } from "@/app/components/images/Folders";
+import { IoFilter } from "react-icons/io5";
+import { MdFilterListOff } from "react-icons/md";
 
 const PAGE_SIZE = 8;
 
@@ -73,8 +75,15 @@ export default function Child() {
         fetchSubFolders();
     }, [fetchSubFolders]);
 
-    useEffect(() => {
-        fetch("/api/cloudinary/control-image")
+    const fetchPhotos = useCallback((folder?: string, subfolder?: string) => {
+        setLoading(true);
+
+        const params = new URLSearchParams();
+        if (folder) params.set("folder", folder);
+        if (subfolder) params.set("subfolder", subfolder);
+        const query = params.toString();
+
+        fetch(`/api/cloudinary/control-image${query ? `?${query}` : ""}`)
             .then(async (res) => {
                 if (!res.ok) {
                     throw new Error(`HTTP ${res.status}`);
@@ -88,6 +97,10 @@ export default function Child() {
             })
             .finally(() => setLoading(false));
     }, []);
+
+    useEffect(() => {
+        fetchPhotos();
+    }, [fetchPhotos]);
 
     const handleOpenDeleteModal = useCallback((photo: PhotoInterface) => {
         setPhotoToDelete(photo);
@@ -213,19 +226,25 @@ export default function Child() {
                     />
                     <div className="mt-4 flex justify-end gap-4">
                         <ButtonCustom
+                            icon={MdFilterListOff}
                             text="Clear Filter"
                             primary="secondary"
                             handleClick={() => {
                                 setSelectedFolder(null);
                                 setSelectedSubFolder(null);
+                                fetchPhotos();
                             }}
                         />
                         <ButtonCustom
+                            icon={IoFilter}
                             text="Apply Filter"
                             primary="primary"
                             handleClick={() => {
-                                setSelectedFolder(null);
-                                setSelectedSubFolder(null);
+                                if (!selectedFolder?.name) return;
+                                fetchPhotos(
+                                    selectedFolder.name,
+                                    selectedSubFolder?.name
+                                );
                             }}
                         />
                     </div>
