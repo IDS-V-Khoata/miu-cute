@@ -1,6 +1,6 @@
 "use client";
 import dynamic from "next/dynamic";
-import "leaflet/dist/leaflet.css";
+// import "leaflet/dist/leaflet.css";
 import { useEffect, useState } from "react";
 import OverLoad from "@/components/OverLoad";
 import Image from "next/image";

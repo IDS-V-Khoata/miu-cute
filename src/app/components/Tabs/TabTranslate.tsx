@@ -156,7 +156,7 @@ export default function TabTranslate() {
     }
 
     return (
-        <Box className="w-full max-w-6xl mt-4">
+        <div className="w-full max-w-6xl mt-4">
             <div className="flex gap-6">
                 <Box className="bg-white shadow-xl p-8 border border-solid flex flex-col gap-4 flex-1">
                     <label htmlFor="txtVN" className="font-bold">Vietnamese</label>
@@ -207,6 +207,6 @@ export default function TabTranslate() {
                 </button>
                 {error && <p style={{ color: "red" }}>Lỗi: {error}</p>}
             </div>
-        </Box>
+        </div>
     );
 }

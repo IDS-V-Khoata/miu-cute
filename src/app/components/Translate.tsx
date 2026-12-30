@@ -22,8 +22,8 @@ export default function TranslateForm() {
     ];
 
     return (
-        <Box className="w-full max-w-6xl">
+        <div className="w-full max-w-6xl">
             <Tabs tabs={tabs} defaultTab="zIMDictionary" />
-        </Box>
+        </div>
     );
 }

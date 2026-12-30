@@ -32,7 +32,7 @@ export default function ShoppingLayout({ titlePage = "Shopping", children }: Cha
             <div className={`${isShowSidebar ? "ml-[60px]" : "ml-[256px]"} wrapper flex-1 transition-all duration-500 ease-linear"`}>
                 <Header isShowSidebar={isShowSidebar} toggleSidebar={handleShowSidebar} showNotifications={handleShowNotifications} />
                 <div className="min-h-[calc(100vh-131px)] flex">
-                    <div className="pt-4 px-4 flex-1">
+                    <div className="pt-22 px-4 flex-1">
                         {titlePage && <h1 className="text-3xl font-semibold mb-8">{titlePage}</h1>}
                         <main className="flex flex-col gap-8">
                             {children}

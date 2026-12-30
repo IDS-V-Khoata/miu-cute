@@ -6,16 +6,16 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { IconType } from 'react-icons';
 // import { PiChartLineUpBold } from "react-icons/pi";
-// import { LiaBlogSolid } from "react-icons/lia";
-// import { MdGTranslate } from "react-icons/md";
+import { LiaBlogSolid } from "react-icons/lia";
+import { MdGTranslate } from "react-icons/md";
 import { LuImageUp } from "react-icons/lu";
-// import { MdOutlineDraw } from "react-icons/md";
-// import { BsChatRightText } from "react-icons/bs";
+import { MdOutlineDraw } from "react-icons/md";
+import { BsChatRightText } from "react-icons/bs";
 // import { BiLogoTelegram } from "react-icons/bi";
 // import { TbBrandOauth } from "react-icons/tb";
-// import { MdOutlinePets } from "react-icons/md";
-// import { TbBrandCinema4D } from "react-icons/tb";
-// import { PiShoppingCartLight } from "react-icons/pi";
+import { MdOutlinePets } from "react-icons/md";
+import { TbBrandCinema4D } from "react-icons/tb";
+import { PiShoppingCartLight } from "react-icons/pi";
 // import { LuMapPinned } from "react-icons/lu";
 import { GiCutDiamond } from "react-icons/gi";
 import { SIDEBAR_COLLAPSED, SIDEBAR_EXPANDED } from "./constants";
@@ -38,15 +38,15 @@ const menuItems: MenuItem[] = [
     // { name: 'Dashboard', path: '/dashboard', icon: PiChartLineUpBold, iconSize: 24, url: "/assets/images/chart.png", width: 30, height: 30 },
     { name: 'Miu Kute', path: '/miu-cute', icon: GiCutDiamond, iconSize: 26, url: "/assets/images/blog.png", width: 30, height: 30 },
     { name: 'Upload Image', path: '/upload-image', icon: LuImageUp, iconSize: 24, url: "/assets/images/image.png", width: 30, height: 30 },
-    // { name: 'Blogs', path: '/blogs', icon: LiaBlogSolid, iconSize: 26, url: "/assets/images/blog.png", width: 30, height: 30 },
-    // { name: 'Translate', path: '/translate', icon: MdGTranslate, iconSize: 21, url: "/assets/images/translate.png", width: 30, height: 30 },
-    // { name: 'Drawing', path: '/drawing', icon: MdOutlineDraw, iconSize: 24, url: "/assets/images/canvas.png", width: 30, height: 30 },
-    // { name: 'Chats', path: '/chats', icon: BsChatRightText, iconSize: 21, url: "/assets/images/chat.png", width: 30, height: 30 },
+    { name: 'Blogs', path: '/blogs', icon: LiaBlogSolid, iconSize: 26, url: "/assets/images/blog.png", width: 30, height: 30 },
+    { name: 'Translate', path: '/translate', icon: MdGTranslate, iconSize: 21, url: "/assets/images/translate.png", width: 30, height: 30 },
+    { name: 'Drawing', path: '/drawing', icon: MdOutlineDraw, iconSize: 24, url: "/assets/images/canvas.png", width: 30, height: 30 },
+    { name: 'Chats', path: '/chats', icon: BsChatRightText, iconSize: 21, url: "/assets/images/chat.png", width: 30, height: 30 },
     // { name: 'Telegram', path: '/telegram', icon: BiLogoTelegram, iconSize: 24, url: "/assets/images/chat.png", width: 30, height: 30 },
     // { name: 'Auth Demo', path: '/auth', icon: TbBrandOauth, iconSize: 24, url: "/assets/images/chat.png", width: 30, height: 30 },
-    // { name: 'Find Pets', path: '/find-pets', icon: MdOutlinePets, iconSize: 24, url: "/assets/images/paw.png", width: 30, height: 30 },
-    // { name: 'Cinema', path: '/cinema', icon: TbBrandCinema4D, iconSize: 24, url: "/assets/images/cinema.png", width: 30, height: 30 },
-    // { name: 'Shopping', path: '/shopping', icon: PiShoppingCartLight, iconSize: 24, url: "/assets/images/shopping.png", width: 30, height: 30 },
+    { name: 'Find Pets', path: '/find-pets', icon: MdOutlinePets, iconSize: 24, url: "/assets/images/paw.png", width: 30, height: 30 },
+    { name: 'Cinema', path: '/cinema', icon: TbBrandCinema4D, iconSize: 24, url: "/assets/images/cinema.png", width: 30, height: 30 },
+    { name: 'Shopping', path: '/shopping', icon: PiShoppingCartLight, iconSize: 24, url: "/assets/images/shopping.png", width: 30, height: 30 },
     // { name: 'Map', path: '/maps', icon: LuMapPinned, iconSize: 24, url: "/assets/images/map.png", width: 30, height: 30 },
 ];
 

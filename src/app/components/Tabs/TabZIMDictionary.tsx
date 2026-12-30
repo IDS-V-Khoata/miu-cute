@@ -8,7 +8,7 @@ export default function TabZIMDictionary() {
     const [inputText, setInputText] = useState("Suddenly");
 
     return (
-        <Box className="w-full max-w-6xl mt-4">
+        <div className="w-full max-w-6xl mt-4">
             <Box className="bg-white shadow-xl p-4 border border-solid rounded-2xl flex items-center flex-1 gap-4">
                 <input
                     className="w-full border-0 outline-0 resize-none flex-1 text-sm font-medium"
@@ -44,6 +44,6 @@ export default function TabZIMDictionary() {
                 <span className="px-4 py-2 rounded-4xl bg-gray-200 text-sm text-gray-500">Đột nhiên</span>
                 <span className="px-4 py-2 rounded-4xl bg-gray-200 text-sm text-gray-500">Bất ngờ</span>
             </div>
-        </Box >
+        </div >
     );
 }
