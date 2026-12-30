@@ -29,11 +29,25 @@ export default function Chats() {
                 const response = await fetch('/api/shopping', {
                     method: 'POST',
                 });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
                 const data = await response.json();
-                console.log(data)
-                setListProduct(data);
+                console.log(data);
+
+                if (Array.isArray(data)) {
+                    setListProduct(data);
+                } else {
+                    console.error('Dữ liệu trả về không phải mảng:', data);
+                    setListProduct([]);
+                }
             } catch (error) {
                 console.error('Error fetching products:', error);
+                setListProduct([]);
+            } finally {
+                setLoading(false);
             }
         };
 
