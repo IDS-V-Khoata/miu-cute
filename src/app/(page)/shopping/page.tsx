@@ -26,22 +26,12 @@ export default function Chats() {
         const fetchProducts = async () => {
             try {
                 setLoading(true);
-                const response = await fetch('/api/shopping', {
-                    method: 'POST',
-                });
-
-                if (!response.ok) {
-                    throw new Error(`HTTP error! status: ${response.status}`);
-                }
+                const response = await fetch('https://fakestoreapi.com/products');
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
 
                 const data = await response.json();
-                console.log(data);
-
                 if (Array.isArray(data)) {
                     setListProduct(data);
-                } else {
-                    console.error('Dữ liệu trả về không phải mảng:', data);
-                    setListProduct([]);
                 }
             } catch (error) {
                 console.error('Error fetching products:', error);
