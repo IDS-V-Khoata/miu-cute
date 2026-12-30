@@ -9,7 +9,7 @@ export async function POST() {
     } catch (error) {
         console.error("Translation API error:", error);
         return new Response(
-            JSON.stringify({ error: "Translation failed" }),
+            JSON.stringify({ error: "API Shopping failed" }),
             { status: 500, headers: { "Content-Type": "application/json" } }
         );
     }
